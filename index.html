@@ -863,7 +863,8 @@ document.addEventListener("click", async e => {
 // Two modes. LIVE: Firebase (free Spark plan) once config.js has the project keys. DEMO: everything kept in this browser, for previews.
 const CFG = window.ANJARAI_CONFIG || {};
 const LIVE = !!(CFG.firebase && CFG.firebase.apiKey);
-const ownerEmail = String(CFG.ownerEmail || "").trim().toLowerCase();
+const ownerEmails = [].concat(CFG.ownerEmails || [], CFG.ownerEmail || []).map(e => String(e).trim().toLowerCase()).filter(Boolean);
+const isOwnerEmail = e => ownerEmails.includes(String(e || "").trim().toLowerCase());
 let A = null, auth = null, unsubSeller = null, unsubMine = null, mineUid = null;
 
 function fsAdapter(F, fdb) {
@@ -962,7 +963,7 @@ document.addEventListener("submit", async e => {
   e.preventDefault();
   const em = v("#lem"), pw = $("#lpw").value;
   if (!em || !pw) { $("#lerr").textContent = "Enter your email and password."; return; }
-  if (em.toLowerCase() !== ownerEmail) { $("#lerr").textContent = "This email isn't the shop owner's account."; return; }
+  if (!isOwnerEmail(em)) { $("#lerr").textContent = "This email isn't a seller account."; return; }
   $("#lerr").textContent = "Logging in…";
   try { await A.signInWithEmailAndPassword(auth, em, pw); $("#lerr").textContent = ""; }
   catch (err) { $("#lerr").textContent = /invalid|wrong|not-found|credential/.test(err.code || "") ? "Email or password is wrong." : "Couldn't log in (" + (err.code || "error") + ")."; }
@@ -997,7 +998,7 @@ const timer = setTimeout(() => { if (mode === "loading") goOffline(); }, 10000);
     au.onAuthStateChanged(auth, async u => {
       if (!u) { setSeller(false); try { await au.signInAnonymously(auth); } catch (err) {} return; }
       uid = u.uid; subscribeMine();
-      const own = !u.isAnonymous && (u.email || "").toLowerCase() === ownerEmail;
+      const own = !u.isAnonymous && isOwnerEmail(u.email);
       setSeller(own);
       if (own) seedIfEmpty();
     });

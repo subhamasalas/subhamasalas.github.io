@@ -5,7 +5,7 @@ window.ANJARAI_CONFIG = {
   whatsapp: "919626262960",
 
   // The only email allowed into the seller dashboard.
-  ownerEmail: "palaniappan837@gmail.com",
+  ownerEmails: ["palaniappan837@gmail.com", "srinithijp.3011@gmail.com"],
 
   // Firebase project anjarai-masalas (free Spark plan). These keys are meant to be
   // public; the security rules in Firebase decide who can read and change data.
