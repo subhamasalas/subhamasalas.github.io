@@ -310,7 +310,7 @@ html,.sheetbody,.db{scrollbar-width:thin;scrollbar-color:#dcc8aa transparent}
   <div><b style="font-size:20px;color:#fff">Subha Masalas</b><div class="fine" style="margin-top:6px">Homemade Wholeheartedly · Madurai, Tamil Nadu<br>Fresh, authentic, flavour-rich products made with premium-quality ingredients.</div></div>
   <div><h4>For orders call</h4><span class="fine" style="color:#fff">Subashini JP</span><a href="tel:+919626262960">96262 62960</a><a href="tel:+918925561560">89255 61560</a><a href="https://www.instagram.com/subha_masalas/" target="_blank" rel="noopener">Instagram · @subha_masalas</a></div>
   <div><h4>Your orders</h4><button class="linkbtn" data-track>Track your order</button><a id="waFootLink" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a><span class="fine" id="waFoot"></span></div>
-  <div class="fine" id="fineNote">Product pictures are illustrations until the seller uploads photos.</div>
+  <div class="fine" id="fineNote"></div>
 </div></footer>
 
 <div class="cartbar" id="cartbar" hidden><span><b id="cbCount">0 items</b><span id="cbTotal"></span></span><button class="btn tur sm" data-opencart>View cart</button></div>
@@ -737,7 +737,7 @@ function renderProducts() {
     <div class="muted small">Hidden products stay saved but don't show in the shop.</div>
     ${all.length ? `<div class="plist">` + all.map(x => `<div class="prow ${x.active === false ? "off" : ""}"><img src="${esc(safeImg(x.img))}" alt=""><div><b>${esc(x.en)}</b>${x.active === false ? ` <span class="chip">Hidden</span>` : ""}<div class="small muted">${esc(x.ta)} · ${(Array.isArray(x.packs) ? x.packs : []).map(k => gram(k.g) + " " + money(k.price)).join(" / ")}</div></div>
       <div class="row" style="gap:6px"><button class="btn sm" data-edit="${esc(x.id)}">Edit</button><button class="btn sm" data-hide="${esc(x.id)}" ${busy["p:" + x.id] ? "disabled" : ""}>${x.active === false ? "Show" : "Hide"}</button></div></div>`).join("") + `</div>`
-    : `<div class="empty">No products yet.<br><button class="btn" data-starter style="margin-top:12px">Add the 12 starter masalas</button></div>`}
+    : `<div class="empty">No products yet.<br><button class="btn" data-starter style="margin-top:12px">Add the Subha catalogue</button></div>`}
   </div>`;
 }
 function renderEditor() {
@@ -980,7 +980,7 @@ $("#city").innerHTML = CITIES.map(c => `<option>${c}</option>`).join("");
 function goOffline() { authKnown = true; route(); if (mode !== "loading") return; mode = "offline"; products = OFFLINE; renderAll(); }
 renderGate(); renderCats(); renderCart(); renderTrack(); route(); $("#waFoot").textContent = "+" + waNum();
 $("#demobar").hidden = LIVE;
-if (!LIVE) $("#fineNote").textContent = "Preview version: products, prices and the WhatsApp number are samples. Product pictures are illustrations until the seller uploads photos.";
+if (!LIVE) $("#fineNote").textContent = "Preview version: products, prices and the WhatsApp number are samples.";
 const timer = setTimeout(() => { if (mode === "loading") goOffline(); }, 10000);
 (async () => {
   if (!LIVE) {
